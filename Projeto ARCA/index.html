@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARCA – Prefeitura de Serra</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <!-- Estilos do projeto -->
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ TOP BAR ═══════════════════════ -->
+<div id="topbar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <span><i class="fa fa-globe me-1"></i> Prefeitura de Serra – ES</span>
+    <div>
+      <a href="#" onclick="showPage('faq')"><i class="fa fa-circle-question me-1"></i>Ajuda</a>
+      <a href="#" onclick="showPage('login')"><i class="fa fa-user me-1"></i>Login</a>
+      <a href="#" onclick="showPage('cadastro')"><i class="fa fa-user-plus me-1"></i>Cadastre-se</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ NAVBAR ════════════════════════ -->
+<nav id="mainNav" class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#" onclick="showPage('home')" style="cursor:pointer">
+      <div class="brand-icon">🐾</div>
+      <div class="brand-text">
+        <div class="title">ARCA</div>
+        <div class="sub">Prefeitura de Serra · ES</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home')">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('adocao')">Adoção</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('castracoes')">Castração</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('resgates')">Resgates</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('denuncias')">Denúncias</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('sobre')">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('faq')">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('perfil')">Meu Perfil</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ TOAST ════════════════════════ -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="mainToast" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold" id="toastMsg">Operação realizada!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: HOME -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-badge">🏛️ Sistema Municipal de Proteção Animal</div>
+          <h1>Bem-vindo ao <span>Projeto ARCA</span></h1>
+          <p>Plataforma digital da Prefeitura de Serra para adoção responsável, castração, resgate de animais em situação de risco e denúncias de maus-tratos.</p>
+          <div class="d-flex gap-3 flex-wrap mt-4">
+            <a href="#" onclick="showPage('adocao')" class="hero-btn-primary">
+              <i class="fa fa-heart me-2"></i>Adotar um Animal
+            </a>
+            <a href="#" onclick="showPage('resgates')" class="hero-btn-ghost">
+              <i class="fa fa-truck-medical me-2"></i>Solicitar Resgate
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><div class="num" id="cntAdotados">0</div><div class="lbl">Adotados</div></div>
+            <div class="stat-item"><div class="num" id="cntResgates">0</div><div class="lbl">Resgates</div></div>
+            <div class="stat-item"><div class="num" id="cntCastrados">0</div><div class="lbl">Castrados</div></div>
+            <div class="stat-item"><div class="num" id="cntDisponiveis">0</div><div class="lbl">Disponíveis</div></div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="hero-card">
+            <p class="text-white fw-700 mb-3" style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05rem;">Encontre seu companheiro</p>
+            <div class="hero-animal-grid">
+              <div class="animal-thumb" onclick="showPage('adocao')">🐕<span>Cães</span></div>
+              <div class="animal-thumb" onclick="showPage('adocao')">🐈<span>Gatos</span></div>
+              <div class="animal-thumb" onclick="showPage('adocao')">🐇<span>Outros</span></div>
+              <div class="animal-thumb" onclick="showPage('adocao')">🔍<span>Filtrar</span></div>
+            </div>
+            <div class="mt-3 p-3 rounded" style="background:rgba(255,255,255,.1)">
+              <small class="d-block text-white-50 mb-1">Busca rápida</small>
+              <div class="d-flex gap-2">
+                <input id="heroSearch" type="text" placeholder="Ex: cão pequeno…" class="form-control form-control-sm" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);color:#fff;" />
+                <button class="btn btn-sm btn-warning fw-bold px-3" onclick="doHeroSearch()">🔍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3 reveal">
+          <a href="#" onclick="showPage('adocao')" class="quick-card">
+            <div class="quick-icon qi-adopt"><i class="fa fa-paw"></i></div>
+            <h5>Adoção</h5>
+            <p>Encontre animais disponíveis e inicie o processo de adoção responsável.</p>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3 reveal">
+          <a href="#" onclick="showPage('resgates')" class="quick-card">
+            <div class="quick-icon qi-rescue"><i class="fa fa-truck-medical"></i></div>
+            <h5>Resgate</h5>
+            <p>Solicite o resgate de animais em situação de risco ou abandono.</p>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3 reveal">
+          <a href="#" onclick="showPage('denuncias')" class="quick-card">
+            <div class="quick-icon qi-report"><i class="fa fa-triangle-exclamation"></i></div>
+            <h5>Denúncia</h5>
+            <p>Denuncie maus-tratos e ajude a proteger animais vulneráveis.</p>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3 reveal">
+          <a href="#" onclick="showPage('castracoes')" class="quick-card">
+            <div class="quick-icon qi-cast"><i class="fa fa-scissors"></i></div>
+            <h5>Castração</h5>
+            <p>Agende a castração gratuita do seu pet pelo programa municipal.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-pad bg-light-blue">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-title d-inline-block">Como Funciona</div>
+        <p class="section-sub mt-2">Processo simples e 100% digital</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <div class="step-icon"><i class="fa fa-user-plus"></i></div>
+            <h6>Cadastre-se</h6>
+            <p>Crie sua conta gratuitamente no sistema ARCA da Prefeitura.</p>
+          </div>
+        </div>
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <div class="step-icon"><i class="fa fa-magnifying-glass"></i></div>
+            <h6>Pesquise</h6>
+            <p>Filtre animais por porte, idade, espécie e comportamento.</p>
+          </div>
+        </div>
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <div class="step-icon"><i class="fa fa-calendar-check"></i></div>
+            <h6>Agende</h6>
+            <p>Escolha data e local conveniente para o processo de adoção.</p>
+          </div>
+        </div>
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-num">4</div>
+            <div class="step-icon"><i class="fa fa-heart"></i></div>
+            <h6>Adote!</h6>
+            <p>Leve seu novo companheiro para casa com toda documentação em dia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <section class="py-5">
+    <div class="container">
+      <div class="info-strip reveal">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h5 class="fw-800 mb-1" style="font-family:'Nunito',sans-serif;font-size:1.2rem;">Precisa de ajuda urgente?</h5>
+            <p class="mb-0" style="opacity:.9;font-size:.92rem;">Para resgates de emergência ou denúncias urgentes de maus-tratos, use os canais abaixo.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="tel:1528" class="hero-btn-primary me-2"><i class="fa fa-phone me-1"></i>1528</a>
+            <a href="#denunciaModal" data-bs-toggle="modal" class="hero-btn-ghost">Denunciar Agora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: ADOÇÃO -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-adocao" class="d-none">
+  <div class="bg-light-blue py-4">
+    <div class="container">
+      <h2 class="section-title">Animais para Adoção</h2>
+      <p class="section-sub">Encontre seu próximo companheiro</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="filter-bar mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-sm-6 col-md-3">
+            <label>Espécie</label>
+            <select id="fEspecie" class="form-select">
+              <option value="">Todas</option>
+              <option>Cão</option><option>Gato</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label>Porte</label>
+            <select id="fPorte" class="form-select">
+              <option value="">Todos</option>
+              <option>Pequeno</option><option>Médio</option><option>Grande</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label>Idade</label>
+            <select id="fIdade" class="form-select">
+              <option value="">Qualquer</option>
+              <option>Filhote</option><option>Adulto</option><option>Idoso</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <button class="btn-filter w-100" onclick="filterAnimals()"><i class="fa fa-filter me-1"></i>Filtrar</button>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4" id="animalGrid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: CASTRAÇÃO -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-castracoes" class="d-none">
+  <div class="bg-light-blue py-4">
+    <div class="container">
+      <h2 class="section-title">Agendamento de Castração</h2>
+      <p class="section-sub">Programa gratuito de castração municipal</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Agendar Castração para seu Pet</h5>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Nome do Pet</label>
+              <input id="castPet" type="text" class="form-control" placeholder="Nome do seu pet"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Espécie</label>
+              <select id="castEspecie" class="form-select">
+                <option value="">Selecione a espécie</option>
+                <option>Cão</option><option>Gato</option><option>Outro</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Data Disponível</label>
+              <input id="castData" type="date" class="form-control"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Local</label>
+              <select id="castLocal" class="form-select">
+                <option value="">Selecione o local</option>
+                <option>CRMV Serra – Carapina</option>
+                <option>UVS Serra – Laranjeiras</option>
+                <option>Centro de Controle Animal – Sede</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Seu Nome</label>
+              <input id="castNome" type="text" class="form-control" placeholder="Nome completo"/>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted small">Seu Telefone</label>
+              <input id="castTel" type="tel" class="form-control" placeholder="(XX) XXXXX-XXXX"/>
+            </div>
+            <button class="btn-submit w-100" onclick="submitForm('cast')">
+              <i class="fa fa-calendar-check me-2"></i>Confirmar Agendamento
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 p-4" style="background:var(--serra-light)">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)"><i class="fa fa-circle-info me-2 text-accent"></i>Informações</h6>
+            <ul class="list-unstyled" style="font-size:.9rem;color:var(--text-muted)">
+              <li class="mb-2">✅ Serviço <strong>gratuito</strong> para moradores de Serra</li>
+              <li class="mb-2">✅ Cão e gato de até <strong>10kg</strong> sem restrições</li>
+              <li class="mb-2">✅ Levar carteirinha de vacinação</li>
+              <li class="mb-2">✅ Jejum de <strong>8 horas</strong> antes da cirurgia</li>
+              <li class="mb-2">✅ Confirmação por e-mail ou SMS</li>
+            </ul>
+            <div class="mt-3 p-3 rounded-3" style="background:#fff3cd;border-left:4px solid var(--serra-accent)">
+              <small class="fw-600" style="color:#8a6800;"><i class="fa fa-triangle-exclamation me-1"></i>Atenção: fêmeas em cio não são atendidas. Retorne após 15 dias.</small>
+            </div>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Meus Agendamentos</h6>
+            <div id="mySchedules">
+              <p class="text-muted small">Nenhum agendamento registrado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: RESGATES -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-resgates" class="d-none">
+  <div class="bg-light-blue py-4">
+    <div class="container">
+      <h2 class="section-title">Solicitação de Resgate</h2>
+      <p class="section-sub">Animais em risco merecem atenção imediata</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Detalhes do Resgate</h5>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Localização do Animal*</label>
+              <input id="rescLocal" type="text" class="form-control" placeholder="Endereço, ponto de referência"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Tipo de Animal*</label>
+              <input id="rescTipo" type="text" class="form-control" placeholder="Cachorro, gato, pássaro, etc."/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Condição do Animal*</label>
+              <textarea id="rescCondicao" class="form-control" rows="3" placeholder="Ferido, preso, abandonado…"></textarea>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">Seu Nome</label>
+                <input id="rescNome" type="text" class="form-control" placeholder="Nome completo"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">Telefone</label>
+                <input id="rescTel" type="tel" class="form-control" placeholder="(XX) XXXXX-XXXX"/>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted small">E-mail</label>
+              <input id="rescEmail" type="email" class="form-control" placeholder="seuemail@exemplo.com"/>
+            </div>
+            <button class="btn-submit w-100" onclick="submitForm('resgate')">
+              <i class="fa fa-truck-medical me-2"></i>Enviar Solicitação de Resgate
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 p-4" style="background:#fef5e7">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)"><i class="fa fa-phone me-2" style="color:var(--serra-accent)"></i>Emergência</h6>
+            <p class="mb-1 fw-600" style="font-size:2rem;color:var(--serra-dark)">1528</p>
+            <p class="text-muted small mb-3">Disque Fauna – atendimento 24h</p>
+            <hr/>
+            <p class="text-muted small mb-0">Para situações de risco imediato, ligue ao invés de preencher o formulário.</p>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 p-4 mt-3">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Minhas Solicitações</h6>
+            <div id="myRescues"><p class="text-muted small">Nenhuma solicitação enviada.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: DENÚNCIAS -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-denuncias" class="d-none">
+  <div class="bg-light-blue py-4">
+    <div class="container">
+      <h2 class="section-title">Denúncia de Maus-Tratos</h2>
+      <p class="section-sub">Sua denúncia pode salvar uma vida</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="alert alert-warning d-flex gap-2 mb-4" style="border-radius:10px">
+              <i class="fa fa-shield-halved mt-1"></i>
+              <small>Sua identidade é protegida. A denúncia pode ser anônima.</small>
+            </div>
+            <h5 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Informações do Incidente</h5>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Descrição do Incidente*</label>
+              <textarea id="denDesc" class="form-control" rows="4" placeholder="Descreva o que aconteceu, incluindo datas e horários, se possível."></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Localização*</label>
+              <input id="denLocal" type="text" class="form-control" placeholder="Endereço completo ou ponto de referência"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">Tipo de Animal Envolvido*</label>
+              <input id="denAnimal" type="text" class="form-control" placeholder="Ex: Cão, Gato, Pássaro"/>
+            </div>
+            <hr class="my-3"/>
+            <p class="fw-semibold text-muted small mb-2">Identificação (opcional)</p>
+            <div class="row g-3 mb-4">
+              <div class="col-sm-4">
+                <input id="denNome" type="text" class="form-control" placeholder="Seu nome"/>
+              </div>
+              <div class="col-sm-4">
+                <input id="denEmail" type="email" class="form-control" placeholder="E-mail"/>
+              </div>
+              <div class="col-sm-4">
+                <input id="denTel" type="tel" class="form-control" placeholder="Telefone"/>
+              </div>
+            </div>
+            <button class="btn-submit-warn w-100" onclick="submitForm('denuncia')">
+              <i class="fa fa-triangle-exclamation me-2"></i>Enviar Denúncia
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 p-4" style="background:#fdecea">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:#c0392b"><i class="fa fa-scale-balanced me-2"></i>Legislação</h6>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-2">📜 <strong>Lei 9.605/98</strong> – Crime ambiental: maus-tratos a animais</li>
+              <li class="mb-2">📜 <strong>Lei 14.064/20</strong> – Aumenta pena para cão e gato</li>
+              <li class="mb-2">📜 <strong>Lei Municipal 3.981/13</strong> – Política de proteção animal de Serra</li>
+            </ul>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 p-4 mt-3">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Minhas Denúncias</h6>
+            <div id="myDenuncias"><p class="text-muted small">Nenhuma denúncia registrada.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: PERFIL -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-perfil" class="d-none">
+  <div class="bg-light-blue py-4">
+    <div class="container">
+      <h2 class="section-title">Meu Perfil</h2>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+            <div class="mb-3" style="width:80px;height:80px;background:var(--serra-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto">👤</div>
+            <h5 class="fw-800" style="font-family:'Nunito',sans-serif" id="profileName">Usuário ARCA</h5>
+            <p class="text-muted small" id="profileEmail">email@exemplo.com</p>
+            <p class="text-muted small" id="profileTel">(XX) XXXXX-XXXX</p>
+            <p class="text-muted small" id="profileAddr">Serra – ES</p>
+            <div class="d-flex gap-2 justify-content-center mt-3">
+              <button class="btn btn-sm fw-600" style="background:var(--serra-mid);color:#fff;border-radius:8px" data-bs-toggle="modal" data-bs-target="#editProfileModal">Editar Perfil</button>
+              <button class="btn btn-sm fw-600" style="background:var(--serra-light);color:var(--serra-dark);border-radius:8px" onclick="viewHistory()">Histórico</button>
+            </div>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 p-4 mt-3" style="background:var(--serra-light)">
+            <h6 class="fw-800 mb-2" style="font-family:'Nunito',sans-serif">Preferências</h6>
+            <p class="small text-muted mb-1" id="profilePref">Preferência: não definida</p>
+            <p class="small text-muted mb-0">Notificações por e-mail: <strong id="profileNotif">Ativadas</strong></p>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h6 class="fw-800 mb-4" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Histórico de Solicitações</h6>
+            <div id="historyList">
+              <p class="text-muted small">Nenhuma solicitação registrada ainda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: LOGIN -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-login" class="d-none">
+  <div style="background:linear-gradient(160deg,var(--serra-dark) 0%,var(--serra-mid) 60%,var(--serra-teal) 100%);padding:60px 0">
+    <div class="container text-center">
+      <div style="width:64px;height:64px;background:var(--serra-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 16px">🐾</div>
+      <h2 style="font-family:'Nunito',sans-serif;font-weight:800;color:#fff;font-size:2rem;margin-bottom:8px">Acessar Minha Conta</h2>
+      <p style="color:#bcd9e8;margin:0">Entre para acompanhar suas adoções, resgates e agendamentos</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="mb-3">
+              <label class="form-label fw-semibold text-muted small">E-mail</label>
+              <input id="pgLoginEmail" type="email" class="form-control" placeholder="seu@email.com"/>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-muted small">Senha</label>
+              <input id="pgLoginPass" type="password" class="form-control" placeholder="••••••••"/>
+            </div>
+            <button class="btn-submit w-100" onclick="doLoginPage()">
+              <i class="fa fa-right-to-bracket me-2"></i>Entrar
+            </button>
+            <div class="text-center mt-3">
+              <small class="text-muted">
+                <a href="#" class="text-muted">Esqueceu a senha?</a>
+                &nbsp;·&nbsp;
+                <a href="#" onclick="showPage('cadastro')">Criar conta</a>
+              </small>
+            </div>
+          </div>
+          <p class="text-center mt-4 text-muted small">
+            <i class="fa fa-shield-halved me-1"></i>Seus dados são protegidos e nunca serão compartilhados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: CADASTRO -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-cadastro" class="d-none">
+  <div style="background:linear-gradient(160deg,var(--serra-dark) 0%,var(--serra-mid) 60%,var(--serra-teal) 100%);padding:60px 0">
+    <div class="container text-center">
+      <div style="width:64px;height:64px;background:var(--serra-teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 16px">👤</div>
+      <h2 style="font-family:'Nunito',sans-serif;font-weight:800;color:#fff;font-size:2rem;margin-bottom:8px">Criar Minha Conta</h2>
+      <p style="color:#bcd9e8;margin:0">Cadastre-se gratuitamente e acompanhe todos os seus processos</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="fw-800 mb-4" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Informações Pessoais</h5>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">Nome Completo *</label>
+                <input id="pgRegNome" type="text" class="form-control" placeholder="Seu nome completo"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">E-mail *</label>
+                <input id="pgRegEmail" type="email" class="form-control" placeholder="seu@email.com"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">Telefone</label>
+                <input id="pgRegTel" type="tel" class="form-control" placeholder="(XX) XXXXX-XXXX"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">CPF</label>
+                <input id="pgRegCpf" type="text" class="form-control" placeholder="000.000.000-00"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-muted small">Endereço</label>
+                <input id="pgRegAddr" type="text" class="form-control" placeholder="Rua, Número, Bairro – Serra, ES"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-muted small">Preferências de Animal</label>
+                <input id="pgRegPref" type="text" class="form-control" placeholder="Ex: Gatos, pequenos, calmos…"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">Senha *</label>
+                <input id="pgRegPass" type="password" class="form-control" placeholder="Mín. 8 caracteres"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold text-muted small">Confirmar Senha *</label>
+                <input id="pgRegPass2" type="password" class="form-control" placeholder="Repita a senha"/>
+              </div>
+            </div>
+            <div class="mt-4">
+              <button class="btn-submit w-100" onclick="doRegisterPage()">
+                <i class="fa fa-user-check me-2"></i>Criar Conta
+              </button>
+            </div>
+            <div class="text-center mt-3">
+              <small class="text-muted">Já tem conta? <a href="#" onclick="showPage('login')">Fazer login</a></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: SOBRE O ARCA -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-sobre" class="d-none">
+
+  <!-- Hero -->
+  <section style="background:linear-gradient(160deg,var(--serra-dark) 0%,var(--serra-mid) 55%,var(--serra-teal) 100%);padding:70px 0 60px;position:relative;overflow:hidden">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-badge">🏛️ Prefeitura Municipal de Serra – ES</div>
+          <h1 style="font-family:'Nunito',sans-serif;font-weight:800;color:#fff;font-size:2.5rem;line-height:1.2;margin-bottom:16px">
+            Sobre o <span style="color:var(--serra-accent)">Projeto ARCA</span>
+          </h1>
+          <p style="color:#bcd9e8;font-size:1.05rem;line-height:1.7;max-width:540px">
+            O ARCA (Ação Responsável pelo Cuidado Animal) é o programa municipal da Prefeitura de Serra dedicado à proteção, bem-estar e adoção responsável dos animais do município.
+          </p>
+          <div class="d-flex gap-3 flex-wrap mt-4">
+            <a href="#" onclick="showPage('adocao')" class="hero-btn-primary"><i class="fa fa-paw me-2"></i>Adotar Agora</a>
+            <a href="#" onclick="showPage('faq')" class="hero-btn-ghost"><i class="fa fa-circle-question me-2"></i>Ver FAQ</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="hero-card">
+            <div class="row g-3 text-center">
+              <div class="col-6">
+                <div style="font-family:'Nunito',sans-serif;font-size:2.2rem;font-weight:800;color:var(--serra-accent)" id="sobreAdotados">312</div>
+                <div style="color:#9ac5db;font-size:.82rem">Animais Adotados</div>
+              </div>
+              <div class="col-6">
+                <div style="font-family:'Nunito',sans-serif;font-size:2.2rem;font-weight:800;color:var(--serra-accent)" id="sobreResgates">87</div>
+                <div style="color:#9ac5db;font-size:.82rem">Resgates Realizados</div>
+              </div>
+              <div class="col-6">
+                <div style="font-family:'Nunito',sans-serif;font-size:2.2rem;font-weight:800;color:var(--serra-accent)" id="sobreCastrados">540</div>
+                <div style="color:#9ac5db;font-size:.82rem">Animais Castrados</div>
+              </div>
+              <div class="col-6">
+                <div style="font-family:'Nunito',sans-serif;font-size:2.2rem;font-weight:800;color:var(--serra-accent)">2019</div>
+                <div style="color:#9ac5db;font-size:.82rem">Ano de Fundação</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Missão -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">Nossa Missão</h2>
+          <p class="mt-3" style="color:var(--text-muted);line-height:1.8">
+            O ARCA nasceu com a missão de transformar a relação entre a população de Serra e os animais do município — promovendo adoção responsável, prevenindo o abandono, combatendo os maus-tratos e garantindo bem-estar animal através de políticas públicas efetivas.
+          </p>
+          <p style="color:var(--text-muted);line-height:1.8">
+            Acreditamos que uma cidade que cuida dos seus animais é uma cidade mais humana, empática e saudável para todos.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                <div style="font-size:2rem;margin-bottom:8px">🐾</div>
+                <h6 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--serra-dark)">Adoção Responsável</h6>
+                <p class="text-muted small mb-0">Conectamos animais a lares conscientes e preparados.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                <div style="font-size:2rem;margin-bottom:8px">🚑</div>
+                <h6 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--serra-dark)">Resgate Humanitário</h6>
+                <p class="text-muted small mb-0">Equipe especializada pronta para agir em situações de risco.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                <div style="font-size:2rem;margin-bottom:8px">✂️</div>
+                <h6 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--serra-dark)">Castração Gratuita</h6>
+                <p class="text-muted small mb-0">Controle populacional de forma ética e sem custo ao tutor.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                <div style="font-size:2rem;margin-bottom:8px">⚖️</div>
+                <h6 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--serra-dark)">Combate aos Maus-Tratos</h6>
+                <p class="text-muted small mb-0">Recebemos e investigamos denúncias com sigilo garantido.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como trabalhamos -->
+  <section class="section-pad bg-light-blue">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-title d-inline-block">Nossa Equipe</div>
+        <p class="section-sub mt-2">Profissionais dedicados ao bem-estar animal em Serra</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-icon"><i class="fa fa-user-doctor"></i></div>
+            <h6>Médicos Veterinários</h6>
+            <p>Responsáveis pelas castrações, avaliações clínicas e atendimentos emergenciais.</p>
+          </div>
+        </div>
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-icon"><i class="fa fa-truck-medical"></i></div>
+            <h6>Agentes de Resgate</h6>
+            <p>Equipe de campo treinada em captura humanitária e primeiros socorros animais.</p>
+          </div>
+        </div>
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-icon"><i class="fa fa-scale-balanced"></i></div>
+            <h6>Fiscais Ambientais</h6>
+            <p>Apuram denúncias de maus-tratos em conjunto com a Polícia Ambiental.</p>
+          </div>
+        </div>
+        <div class="col-md-3 reveal">
+          <div class="step-box">
+            <div class="step-icon"><i class="fa fa-headset"></i></div>
+            <h6>Atendimento</h6>
+            <p>Equipe administrativa que orienta tutores e acompanha os processos de adoção.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legislação -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <h2 class="section-title">Base Legal</h2>
+          <p class="mt-3" style="color:var(--text-muted);line-height:1.8">
+            O ARCA atua com respaldo nas legislações federal e municipal de proteção animal. Conhecer a lei é o primeiro passo para defender os direitos dos animais.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex gap-3 align-items-start mb-4 pb-4" style="border-bottom:1px solid #e2edf5">
+              <div style="width:44px;height:44px;background:#fdecea;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">⚖️</div>
+              <div>
+                <strong style="color:var(--serra-dark)">Lei Federal 9.605/98</strong>
+                <p class="text-muted small mb-0 mt-1">Lei de Crimes Ambientais — tipifica maus-tratos a animais como crime com pena de detenção de 3 meses a 1 ano.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start mb-4 pb-4" style="border-bottom:1px solid #e2edf5">
+              <div style="width:44px;height:44px;background:#fdecea;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">📜</div>
+              <div>
+                <strong style="color:var(--serra-dark)">Lei Federal 14.064/20</strong>
+                <p class="text-muted small mb-0 mt-1">Aumenta a pena para maus-tratos a cães e gatos para reclusão de 2 a 5 anos, multa e proibição de guarda.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start">
+              <div style="width:44px;height:44px;background:#e8f4f8;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">🏛️</div>
+              <div>
+                <strong style="color:var(--serra-dark)">Lei Municipal 3.981/13</strong>
+                <p class="text-muted small mb-0 mt-1">Institui a Política Municipal de Proteção Animal de Serra — base do programa ARCA.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-5">
+    <div class="container">
+      <div class="info-strip reveal">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h5 class="fw-800 mb-1" style="font-family:'Nunito',sans-serif;font-size:1.2rem;">Faça parte desta causa</h5>
+            <p class="mb-0" style="opacity:.9;font-size:.92rem;">Adote, agende uma castração, denuncie ou solicite um resgate — cada ação conta.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end d-flex gap-2 flex-wrap justify-content-lg-end">
+            <a href="#" onclick="showPage('adocao')" class="hero-btn-primary"><i class="fa fa-heart me-1"></i>Adotar</a>
+            <a href="#" onclick="showPage('cadastro')" class="hero-btn-ghost"><i class="fa fa-user-plus me-1"></i>Cadastrar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-sobre -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PAGE: FAQ -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="page-faq" class="d-none">
+
+  <div class="bg-light-blue py-4">
+    <div class="container">
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <p class="section-sub">Tire suas dúvidas sobre os serviços do ARCA</p>
+    </div>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8">
+
+          <!-- Adoção -->
+          <h5 class="fw-800 mb-3 d-flex align-items-center gap-2" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">
+            <span style="width:32px;height:32px;background:#e8f5f0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--serra-teal)"><i class="fa fa-paw"></i></span>
+            Adoção
+          </h5>
+          <div class="accordion mb-5" id="faqAdocao">
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#faq-a1">
+                  Quais são os requisitos para adotar?
+                </button>
+              </h2>
+              <div id="faq-a1" class="accordion-collapse collapse show" data-bs-parent="#faqAdocao">
+                <div class="accordion-body text-muted">
+                  Para adotar é necessário: ser maior de 18 anos, residir no município de Serra – ES, apresentar documento de identidade e comprovante de endereço, ter espaço adequado para o animal e passar pela entrevista e visita domiciliar da equipe ARCA.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-a2">
+                  O processo de adoção tem algum custo?
+                </button>
+              </h2>
+              <div id="faq-a2" class="accordion-collapse collapse" data-bs-parent="#faqAdocao">
+                <div class="accordion-body text-muted">
+                  Não. A adoção é 100% gratuita. Os animais já são entregues vacinados, vermifugados e, quando possível, castrados — sem nenhum custo para o adotante.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-a3">
+                  Quanto tempo leva o processo de adoção?
+                </button>
+              </h2>
+              <div id="faq-a3" class="accordion-collapse collapse" data-bs-parent="#faqAdocao">
+                <div class="accordion-body text-muted">
+                  Em média de 7 a 15 dias úteis, contando o preenchimento do formulário, análise do perfil, agendamento e realização da visita domiciliar. Processos que já têm documentação completa tendem a ser mais rápidos.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-a4">
+                  Posso adotar mais de um animal ao mesmo tempo?
+                </button>
+              </h2>
+              <div id="faq-a4" class="accordion-collapse collapse" data-bs-parent="#faqAdocao">
+                <div class="accordion-body text-muted">
+                  Sim, desde que o espaço disponível e as condições de cuidado sejam avaliados como adequados pela equipe durante a visita domiciliar. Cada caso é analisado individualmente.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Castração -->
+          <h5 class="fw-800 mb-3 d-flex align-items-center gap-2" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">
+            <span style="width:32px;height:32px;background:#e8f0fe;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#1a5cba"><i class="fa fa-scissors"></i></span>
+            Castração
+          </h5>
+          <div class="accordion mb-5" id="faqCast">
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c1">
+                  A castração é realmente gratuita?
+                </button>
+              </h2>
+              <div id="faq-c1" class="accordion-collapse collapse show" data-bs-parent="#faqCast">
+                <div class="accordion-body text-muted">
+                  Sim, 100% gratuita para tutores residentes em Serra – ES. O programa é financiado pela Prefeitura Municipal e não há nenhuma cobrança pelo procedimento, anestesia ou pós-operatório.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c2">
+                  Meu pet precisa estar vacinado?
+                </button>
+              </h2>
+              <div id="faq-c2" class="accordion-collapse collapse" data-bs-parent="#faqCast">
+                <div class="accordion-body text-muted">
+                  Sim. É obrigatória a apresentação da carteirinha de vacinação atualizada no dia do procedimento. Animais sem vacinas em dia não serão atendidos por questões de segurança médica.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c3">
+                  Qual a idade mínima para castrar?
+                </button>
+              </h2>
+              <div id="faq-c3" class="accordion-collapse collapse" data-bs-parent="#faqCast">
+                <div class="accordion-body text-muted">
+                  Cães e gatos devem ter no mínimo 6 meses de idade. Fêmeas em cio não são atendidas — retorne após 15 dias do término do cio.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c4">
+                  Quanto tempo dura a recuperação?
+                </button>
+              </h2>
+              <div id="faq-c4" class="accordion-collapse collapse" data-bs-parent="#faqCast">
+                <div class="accordion-body text-muted">
+                  Em média 10 a 14 dias. A equipe fornece orientações completas sobre cuidados pós-operatórios. O animal deve ficar em repouso, longe de água e sol direto nos primeiros dias.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resgate -->
+          <h5 class="fw-800 mb-3 d-flex align-items-center gap-2" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">
+            <span style="width:32px;height:32px;background:#fef5e7;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#c87800"><i class="fa fa-truck-medical"></i></span>
+            Resgate
+          </h5>
+          <div class="accordion mb-5" id="faqResgate">
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#faq-r1">
+                  Em quanto tempo a equipe chega ao local?
+                </button>
+              </h2>
+              <div id="faq-r1" class="accordion-collapse collapse show" data-bs-parent="#faqResgate">
+                <div class="accordion-body text-muted">
+                  O prazo padrão é de até 48 horas úteis. Para emergências com risco imediato de vida, ligue para o Disque Fauna: <strong>1528</strong> (atendimento 24h) ou para a Guarda Municipal.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-r2">
+                  Posso fazer o resgate por conta própria?
+                </button>
+              </h2>
+              <div id="faq-r2" class="accordion-collapse collapse" data-bs-parent="#faqResgate">
+                <div class="accordion-body text-muted">
+                  É recomendado aguardar a equipe especializada para evitar acidentes e estresse ao animal. Caso precise agir antes, mantenha distância segura, ofereça água e sombra se possível, e sinalize o local.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-r3">
+                  E se o animal encontrado for silvestre?
+                </button>
+              </h2>
+              <div id="faq-r3" class="accordion-collapse collapse" data-bs-parent="#faqResgate">
+                <div class="accordion-body text-muted">
+                  Para animais silvestres (pássaros, gambás, cobras, etc.) acione o IBAMA pelo telefone <strong>0800-61-8080</strong> ou o Corpo de Bombeiros pelo <strong>193</strong>. O ARCA atua prioritariamente com cães e gatos.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Denúncia -->
+          <h5 class="fw-800 mb-3 d-flex align-items-center gap-2" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">
+            <span style="width:32px;height:32px;background:#fdecea;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#c0392b"><i class="fa fa-triangle-exclamation"></i></span>
+            Denúncia
+          </h5>
+          <div class="accordion" id="faqDenuncia">
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#faq-d1">
+                  Minha identidade será revelada?
+                </button>
+              </h2>
+              <div id="faq-d1" class="accordion-collapse collapse show" data-bs-parent="#faqDenuncia">
+                <div class="accordion-body text-muted">
+                  Não. Os dados pessoais são completamente opcionais e, quando fornecidos, são mantidos em sigilo absoluto. A denúncia pode ser totalmente anônima — sua identidade jamais será revelada ao denunciado.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-d2">
+                  O que acontece após eu fazer uma denúncia?
+                </button>
+              </h2>
+              <div id="faq-d2" class="accordion-collapse collapse" data-bs-parent="#faqDenuncia">
+                <div class="accordion-body text-muted">
+                  A equipe analisa a denúncia em até 72 horas úteis. Casos confirmados são encaminhados à Polícia Ambiental para autuação. O animal pode ser retirado do tutor e encaminhado para abrigo ou família temporária.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+              <h2 class="accordion-header">
+                <button class="accordion-button rounded-4 fw-600 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-d3">
+                  Qual é a punição para maus-tratos?
+                </button>
+              </h2>
+              <div id="faq-d3" class="accordion-collapse collapse" data-bs-parent="#faqDenuncia">
+                <div class="accordion-body text-muted">
+                  Pela <strong>Lei 14.064/20</strong>, maus-tratos a cães e gatos resultam em reclusão de <strong>2 a 5 anos</strong>, multa e proibição de manter animais. Para outras espécies, a Lei 9.605/98 prevê detenção de 3 meses a 1 ano.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /col -->
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" style="background:var(--serra-light)">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)"><i class="fa fa-phone me-2" style="color:var(--serra-accent)"></i>Canais de Atendimento</h6>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-3 pb-3" style="border-bottom:1px solid #d0e0ea">
+                <strong style="font-size:.9rem;color:var(--serra-dark)">Disque Fauna</strong><br>
+                <a href="tel:1528" style="font-size:1.4rem;font-weight:800;color:var(--serra-accent);text-decoration:none">1528</a><br>
+                <small class="text-muted">Atendimento 24h</small>
+              </li>
+              <li class="mb-3 pb-3" style="border-bottom:1px solid #d0e0ea">
+                <strong style="font-size:.9rem;color:var(--serra-dark)">E-mail</strong><br>
+                <a href="mailto:arca@serra.es.gov.br" style="font-size:.88rem;color:var(--serra-mid)">arca@serra.es.gov.br</a>
+              </li>
+              <li>
+                <strong style="font-size:.9rem;color:var(--serra-dark)">Horário presencial</strong><br>
+                <small class="text-muted">Seg–Sex, 8h às 17h</small>
+              </li>
+            </ul>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h6 class="fw-800 mb-3" style="font-family:'Nunito',sans-serif;color:var(--serra-dark)">Sua dúvida não está aqui?</h6>
+            <p class="text-muted small mb-3">Entre em contato com nossa equipe pelo e-mail ou ligue para o Disque Fauna.</p>
+            <a href="mailto:arca@serra.es.gov.br" class="btn-submit d-block text-center text-decoration-none" style="padding:10px">
+              <i class="fa fa-envelope me-2"></i>Falar com a equipe
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-faq -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- MODALS -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+
+<!-- LOGIN -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title text-white fw-800" style="font-family:'Nunito',sans-serif">Acessar sua conta</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <div class="mb-3"><label class="form-label">E-mail</label><input id="loginEmail" type="email" class="form-control" placeholder="seu@email.com"/></div>
+        <div class="mb-4"><label class="form-label">Senha</label><input id="loginPass" type="password" class="form-control" placeholder="••••••••"/></div>
+        <button class="btn-submit w-100" onclick="doLogin()"><i class="fa fa-right-to-bracket me-2"></i>Entrar</button>
+        <div class="text-center mt-3"><small><a href="#" class="text-muted">Esqueceu a senha?</a> | <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#cadastroModal">Criar conta</a></small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CADASTRO -->
+<div class="modal fade" id="cadastroModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title text-white fw-800" style="font-family:'Nunito',sans-serif">Cadastro para Adoção</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <p class="text-muted small mb-4">Preencha o formulário abaixo para se cadastrar no sistema ARCA.</p>
+        <div class="row g-3">
+          <div class="col-sm-6"><label class="form-label">Nome Completo</label><input id="regNome" type="text" class="form-control" placeholder="Seu nome completo"/></div>
+          <div class="col-sm-6"><label class="form-label">E-mail</label><input id="regEmail" type="email" class="form-control" placeholder="seu@email.com"/></div>
+          <div class="col-sm-6"><label class="form-label">Telefone</label><input id="regTel" type="tel" class="form-control" placeholder="(XX) XXXXX-XXXX"/></div>
+          <div class="col-sm-6"><label class="form-label">CPF</label><input id="regCpf" type="text" class="form-control" placeholder="000.000.000-00"/></div>
+          <div class="col-12"><label class="form-label">Endereço</label><input id="regAddr" type="text" class="form-control" placeholder="Rua, Número, Bairro, Serra – ES"/></div>
+          <div class="col-12"><label class="form-label">Preferências de Animal</label><input id="regPref" type="text" class="form-control" placeholder="Ex: Gatos, pequenos, calmos, etc."/></div>
+          <div class="col-sm-6"><label class="form-label">Senha</label><input id="regPass" type="password" class="form-control" placeholder="Mín. 8 caracteres"/></div>
+          <div class="col-sm-6"><label class="form-label">Confirmar Senha</label><input id="regPass2" type="password" class="form-control" placeholder="Repita a senha"/></div>
+        </div>
+        <div class="mt-4">
+          <button class="btn-submit w-100" onclick="doRegister()"><i class="fa fa-user-check me-2"></i>Criar Conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADOÇÃO (animal individual) -->
+<div class="modal fade" id="adotarModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title text-white fw-800" style="font-family:'Nunito',sans-serif" id="adotarModalTitle">Solicitar Adoção</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <div id="adotarAnimalInfo" class="p-3 rounded-3 mb-4" style="background:var(--serra-light)"></div>
+        <div class="mb-3"><label class="form-label">Seu Nome*</label><input id="adotNome" type="text" class="form-control" placeholder="Nome completo"/></div>
+        <div class="mb-3"><label class="form-label">E-mail*</label><input id="adotEmail" type="email" class="form-control" placeholder="seu@email.com"/></div>
+        <div class="mb-3"><label class="form-label">Telefone*</label><input id="adotTel" type="tel" class="form-control" placeholder="(XX) XXXXX-XXXX"/></div>
+        <div class="mb-4"><label class="form-label">Data preferida para visita</label><input id="adotData" type="date" class="form-control"/></div>
+        <button class="btn-submit w-100" onclick="submitAdocao()"><i class="fa fa-heart me-2"></i>Confirmar Interesse em Adotar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DENÚNCIA rápida -->
+<div class="modal fade" id="denunciaModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#922b21,#c0392b)"><h5 class="modal-title text-white fw-800" style="font-family:'Nunito',sans-serif">Denúncia Rápida</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <div class="mb-3"><label class="form-label">Descrição*</label><textarea id="qdDesc" class="form-control" rows="3" placeholder="O que você está vendo?"></textarea></div>
+        <div class="mb-3"><label class="form-label">Localização*</label><input id="qdLocal" type="text" class="form-control" placeholder="Endereço ou referência"/></div>
+        <div class="mb-4"><label class="form-label">Animal envolvido</label><input id="qdAnimal" type="text" class="form-control" placeholder="Tipo de animal"/></div>
+        <button class="btn-submit-warn w-100" onclick="submitQuickReport()"><i class="fa fa-triangle-exclamation me-2"></i>Enviar Denúncia</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDITAR PERFIL -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title text-white fw-800" style="font-family:'Nunito',sans-serif">Editar Perfil</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <div class="mb-3"><label class="form-label">Nome</label><input id="epNome" type="text" class="form-control"/></div>
+        <div class="mb-3"><label class="form-label">E-mail</label><input id="epEmail" type="email" class="form-control"/></div>
+        <div class="mb-3"><label class="form-label">Telefone</label><input id="epTel" type="tel" class="form-control"/></div>
+        <div class="mb-3"><label class="form-label">Endereço</label><input id="epAddr" type="text" class="form-control"/></div>
+        <div class="mb-4"><label class="form-label">Preferências</label><input id="epPref" type="text" class="form-control" placeholder="Ex: Gato, calmo, pequeno"/></div>
+        <button class="btn-submit w-100" onclick="saveProfile()"><i class="fa fa-floppy-disk me-2"></i>Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-2">🐾 ARCA</div>
+        <p style="font-size:.87rem;color:#8fb5cb;max-width:300px">Sistema Municipal de Proteção Animal da Prefeitura de Serra – Espírito Santo. Adoção, resgate, castração e denúncias.</p>
+        <div class="mt-3 d-flex gap-3">
+          <a href="#"><i class="fab fa-facebook-f fa-lg"></i></a>
+          <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#"><i class="fab fa-whatsapp fa-lg"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6>Serviços</h6>
+        <ul>
+          <li><a href="#" onclick="showPage('adocao')">Adoção</a></li>
+          <li><a href="#" onclick="showPage('castracoes')">Castração</a></li>
+          <li><a href="#" onclick="showPage('resgates')">Resgate</a></li>
+          <li><a href="#" onclick="showPage('denuncias')">Denúncia</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6>Conta</h6>
+        <ul>
+          <li><a href="#" onclick="showPage('login')">Login</a></li>
+          <li><a href="#" onclick="showPage('cadastro')">Cadastro</a></li>
+          <li><a href="#" onclick="showPage('perfil')">Meu Perfil</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Contato</h6>
+        <ul>
+          <li><i class="fa fa-phone me-2 text-accent"></i><a href="tel:1528">1528 – Disque Fauna</a></li>
+          <li><i class="fa fa-envelope me-2 text-accent"></i><a href="mailto:arca@serra.es.gov.br">arca@serra.es.gov.br</a></li>
+          <li><i class="fa fa-map-pin me-2 text-accent"></i><span>Serra – Espírito Santo</span></li>
+          <li><i class="fa fa-clock me-2 text-accent"></i><span>Seg–Sex, 8h–17h</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <span class="footer-bottom">© 2026 Prefeitura de Serra – ES · Projeto ARCA</span>
+      <span class="footer-bottom">Desenvolvido por Equipe 3 – UVV Ciência da Computação</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<!-- Lógica do projeto -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
